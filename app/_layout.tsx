@@ -1,24 +1,16 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack>
+      <Stack.Screen name="index"                        options={{ title: 'Home' }} />
+      <Stack.Screen name="login"                        options={{ title: 'Login' }} />
+      <Stack.Screen name="register"                     options={{ title: 'Register' }} />
+      <Stack.Screen name="welcome"                      options={{ title: 'Welcome' }} />
+      <Stack.Screen name="create_wallet"                options={{ title: 'Create_Wallet' }} />
+      <Stack.Screen name="wallet_detail"                options={{ title: 'Wallet_Detail' }} />
+      <Stack.Screen name="wallets"                      options={{ title: 'Wallets' }} />
+      <Stack.Screen name="distribution_table"           options={{ title: 'Distribution Table' }} />
+    </Stack>
   );
 }

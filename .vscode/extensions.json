@@ -1,1 +1,5 @@
-{ "recommendations": ["expo.vscode-expo-tools"] }
+{
+  "recommendations": [
+    "ms-vscode.vscode-js-debug"
+  ]
+}
